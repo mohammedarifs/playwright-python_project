@@ -1,6 +1,9 @@
+from logging import exception
+
+import allure
 
 url = "https://www.saucedemo.com/"
-
+import logging
 
 class LoginPage:
     def __init__(self,page):
@@ -10,19 +13,37 @@ class LoginPage:
         self.login = "Login"
 
     def launch_url(self):
-        self.page.goto(url)
+        try:
+            self.page.goto(url)
+            logging.info("lauched url")
+        except Exception as e:
+            logging.exception("failed to lauch url ",e)
+            raise
 
     def enter_username(self,username):
         try:
-            self.page.locator(self.username).fill(username)
+            username_ele = self.page.locator(self.username)
+            username_ele.fill(username)
+            username_ele.highlight()
         except:
             print("error")
 
     def enter_password(self,password):
-        self.page.get_by_placeholder(self.password).fill(password)
+        try:
+            self.page.get_by_placeholder(self.password).fill(password).highlight()
+        except Exception as e:
+            print("failed whie entering pasword",e)
 
-    def click_login(self,):
-        self.page.get_by_role("button", name=self.login).click()
+    def click_login(self):
+        try:
+            login_ele = self.page.locator("#login-button")
+            login_ele.highlight()
+            login_ele.click()
 
+        except Exception as e:
 
-
+            allure.attach(self.page.screenshot(full_page=True),
+                          name="Login Failed",
+                          attachment_type=allure.attachment_type.PNG)
+            logging.warning("logging failed")
+            assert False

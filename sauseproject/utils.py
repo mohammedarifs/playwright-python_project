@@ -1,15 +1,10 @@
-
-
-
-
-
-
+import base64
 import csv
 from configparser import ConfigParser
 import os
 from pathlib import Path
 from typing import Dict, List
-
+import allure
 current_dir = Path(__file__).resolve().absolute().parent.parent
 
 def readconfig(section, key):
@@ -24,15 +19,17 @@ def readconfig(section, key):
 
 def read_test_data(file_path:str)->List[Dict[str, str]]:
     file = os.path.join(current_dir, "sauseproject\\testdata", file_path)
-    with open(file, newline='',encoding='utf-8') as csvfile:
+    with open(file,encoding='utf-8') as csvfile:
         reader = csv.DictReader(csvfile)
+        print(reader)
         return  [row for row in reader]
         # listnew =[]
         # for i in reader:
         #     listnew.append(i)
 #
-# read_test_data("testdata.csv")
 
+# read_test_data("testdata.csv")
+#
 # print(read_test_data("testdata.csv"))
 
 
@@ -42,3 +39,29 @@ def read_test_data(file_path:str)->List[Dict[str, str]]:
 #     lines = text.readlines()
 #     for line in lines:
 #         print(line,end="")
+
+
+def decode_data(value):
+    return base64.b64decode(value.encode("utf-8")).decode("utf-8")
+
+def encode_data(value):
+    return base64.b64encode(value.encode("utf-8")).decode("utf-8")
+
+
+encode_value = encode_data("standard_user")
+
+print(decode_data(encode_value))
+
+def allure_step(description):
+    with allure.step(description):
+        pass
+
+# def load_element(method,page,element):
+#     match method:
+#         case "placeholder":
+#             page.placeholder(element)
+#         case "role":
+#             page.get_by_role(element)
+#     locators = page.locator(element)
+#     locators.highlight()
+#     return locators

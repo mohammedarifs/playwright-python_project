@@ -6,12 +6,14 @@ from sauseproject.pages.login_page import LoginPage
 from sauseproject.utils import read_test_data
 
 test_data = read_test_data("testdata.csv")
-
+import logging
+logger = logging.getLogger(__name__)
 @pytest.mark.parametrize("row", test_data)
 @pytest.mark.secondtestcase
 def test_login_second_case(setup,load_data,row):
     page = setup
     # page.pause()
+    logger.info("start test login")
     login_page = LoginPage(page)
     login_page.launch_url()
     login_page.enter_username(row["username"])
@@ -22,5 +24,6 @@ def test_login_second_case(setup,load_data,row):
     dashboard_page.assert_title(os.environ['title'])
     assert page.title() == "Swag Labs", "not able to login"
     dashboard_page.logout()
+    logger.info("ended test login")
     print("test login_test is completed")
-    page.close()
+    logger.info("ended test login")
