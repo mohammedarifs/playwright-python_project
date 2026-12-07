@@ -51,7 +51,7 @@ def test_login_test(setup,row):
         page.close()
 
 @pytest.mark.smoke
-@pytest.mark.addtocarttest
+@pytest.mark.addtocart
 def test_addto_cart(page: Page):
         # page.pause()
         page.goto("https://www.saucedemo.com/")
