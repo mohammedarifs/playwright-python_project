@@ -1,0 +1,5 @@
+[32mINFO    [0m test_firstcase:test_firstcase.py:30 statered test login
+[32mINFO    [0m root:login_page.py:17 lauched url
+[32mINFO    [0m test_firstcase:test_firstcase.py:35 statered test login
+[32mINFO    [0m test_firstcase:test_firstcase.py:38 statered test login
+[32mINFO    [0m test_firstcase:test_firstcase.py:46 ended test login
