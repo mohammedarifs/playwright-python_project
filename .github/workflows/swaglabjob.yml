@@ -1,0 +1,36 @@
+name: Swag Labs Job
+on:
+  push:
+    branches: [ qa_branch ]
+#  schedule:
+#    - cron: '* * * * *' # Runs every day at midnight
+#           min hour date month day-of-week
+#           30 10 * * 1-5
+#            10 am on every friday
+#            0 10 * * 6
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v4
+        with:
+          python-version: 3.11
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Run tests with logintest
+        run: |
+          pytest -m logintestnew --alluredir=./reports/allure-results/results.html
+      - name: Upload test results
+        uses: actions/upload-artifact@v3
+        with:
+          name: test-results
+          path: /reports/allure-results/allure.html
+
+
+
+

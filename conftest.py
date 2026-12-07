@@ -18,12 +18,14 @@ def setup():
         with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(headless=False)
                 context = browser.new_context()
+                context.tracing.start(screenshots=True, snapshots=True, sources=True)
                 page = context.new_page()
                 print("create a page")
                 yield page
+                trace_path = f"custom_traces/{request.node.name}_trace.zip"
+                context.tracing.stop(path=trace_path)
                 # browser = getattr(playwright, "chromium").launch(headless=False)
                 # context=browser.new_context()
-                # context.tracing.start(screenshots=True, snapshots=True, sources=True)
                 # page = context.new_page()
                 # yield page
                 # trace_path = f"custom_traces/{request.node.name}_trace.zip"
