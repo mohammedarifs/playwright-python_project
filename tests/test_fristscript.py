@@ -39,7 +39,7 @@ def test_login_test(setup,row):
         page = setup
         # page.pause()
         page.goto("https://www.saucedemo.com/")
-        print("get the cred", row["username"],ropassword)
+        print("get the cred", row["username"],row[password])
         print("get the title of applcaiotion ",page.title())
         page.locator("[name='user-name']").fill(username)
         page.get_by_placeholder("Password").fill(password)
