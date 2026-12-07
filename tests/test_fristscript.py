@@ -39,10 +39,10 @@ def test_login_test(setup,row):
         page = setup
         # page.pause()
         page.goto("https://www.saucedemo.com/")
-        print("get the cred", row["username"],row[password])
+        print("get the cred", row["username"],row["ropassword"])
         print("get the title of applcaiotion ",page.title())
-        page.locator("[name='user-name']").fill(username)
-        page.get_by_placeholder("Password").fill(password)
+        page.locator("[name='user-name']").fill(row["username"])
+        page.get_by_placeholder("Password").fill(row["password"])
         page.get_by_role("button", name="Login").click()
         assert page.title() == "Swag Labs","not able to login"
         page.get_by_text("Open Menu").click()

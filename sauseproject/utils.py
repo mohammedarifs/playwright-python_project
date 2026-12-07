@@ -18,7 +18,7 @@ def readconfig(section, key):
 
 
 def read_test_data(file_path:str)->List[Dict[str, str]]:
-    file = os.path.join(current_dir, "sauseproject\\testdata", file_path)
+    file = os.path.join(current_dir, "sauseproject/testdata", file_path)
     with open(file,encoding='utf-8') as csvfile:
         reader = csv.DictReader(csvfile)
         print(reader)

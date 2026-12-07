@@ -1,0 +1,2 @@
+test case no 2
+failed whie entering pasword 'NoneType' object has no attribute 'highlight'
