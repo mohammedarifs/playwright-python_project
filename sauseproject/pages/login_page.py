@@ -38,7 +38,7 @@ class LoginPage:
         try:
             login_ele = self.page.locator("#login-button")
             login_ele.highlight()
-            login_ele.click()
+            login_ele.click(timeout=1000)
 
         except Exception as e:
 

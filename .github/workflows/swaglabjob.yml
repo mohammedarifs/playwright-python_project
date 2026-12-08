@@ -32,7 +32,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-results
-          path: /reports/allure-results/allure.html
+          path: ./reports/allure/results.html
 
 
 
