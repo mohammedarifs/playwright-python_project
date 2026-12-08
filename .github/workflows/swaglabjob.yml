@@ -1,7 +1,7 @@
 name: Swag Labs Job
 on:
   push:
-    branches: [ qa_branch ]
+    branches: [ main ]
 #  schedule:
 #    - cron: '* * * * *' # Runs every day at midnight
 #           min hour date month day-of-week
