@@ -13,6 +13,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Set up Python 3.14
@@ -24,9 +25,9 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           playwright install-deps chromium
-      - name: Run tests with logintest
+      - name: Run tests with checkout
         run: |
-          python -m pytest -m logintestnew --alluredir=./reports/allure/results.html
+          python -m pytest -m checkout --alluredir=./reports/allure/results.html
       - name: Upload test results
         uses: actions/upload-artifact@v4
         with:

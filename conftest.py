@@ -22,7 +22,7 @@ def setup():
                 page = context.new_page()
                 print("create a page")
                 yield page
-                trace_path = f"custom_traces/{request.node.name}_trace.zip"
+                trace_path = f"custom_traces/test_trace.zip"
                 context.tracing.stop(path=trace_path)
                 # browser = getattr(playwright, "chromium").launch(headless=False)
                 # context=browser.new_context()

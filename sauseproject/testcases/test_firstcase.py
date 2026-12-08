@@ -51,15 +51,14 @@ def test_login_test(setup,load_data,row):
 @pytest.mark.regression
 @pytest.mark.checkout
 # @pytest.mark.parametrize("username,password",[("standard_user","secret_sauce",)])
-def test_login_checkout(load_data,setup):
+def test_login_checkout(setup):
     page = setup
     logger.info("states test checkout")
     login_page = LoginPage(page)
     login_page.launch_url()
-    login_page.enter_username(os.environ['test_username'])
-    login_page.enter_password(os.environ['password'])
+    login_page.enter_username("standard_user")
+    login_page.enter_password("secret_sauce")
     login_page.click_login()
-
     dashboard_page = Dahboard_page(page)
     # dashboard_page.add_product()
     # dashboard_page.click_checkout()
