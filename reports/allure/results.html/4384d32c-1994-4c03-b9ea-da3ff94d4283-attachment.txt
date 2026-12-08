@@ -1,0 +1,8 @@
+[32mINFO    [0m test_firstcase:test_firstcase.py:30 statered test login
+[33mWARNING [0m test_firstcase:test_firstcase.py:31 statered test login
+[1m[31mERROR   [0m test_firstcase:test_firstcase.py:32 statered test login
+[31mCRITICAL[0m test_firstcase:test_firstcase.py:33 statered test login
+[32mINFO    [0m root:login_page.py:17 lauched url
+[32mINFO    [0m test_firstcase:test_firstcase.py:38 enter username test login
+[32mINFO    [0m test_firstcase:test_firstcase.py:40 statered test login
+[32mINFO    [0m test_firstcase:test_firstcase.py:48 ended test login

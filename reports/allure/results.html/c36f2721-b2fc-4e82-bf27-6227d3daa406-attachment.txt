@@ -1,0 +1,6 @@
+[35mDEBUG   [0m asyncio:proactor_events.py:633 Using proactor: IocpProactor
+[33mWARNING [0m test_firstcase:test_firstcase.py:30 statered test login
+[32mINFO    [0m root:login_page.py:17 lauched url
+[32mINFO    [0m test_firstcase:test_firstcase.py:35 enter username test login
+[32mINFO    [0m test_firstcase:test_firstcase.py:37 statered test login
+[32mINFO    [0m test_firstcase:test_firstcase.py:45 ended test login
