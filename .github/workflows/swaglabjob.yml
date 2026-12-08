@@ -13,20 +13,12 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-<<<<<<< HEAD
       - name: Checkout code
         uses: actions/checkout@v4
       - name: Set up Python 3.14
         uses: actions/setup-python@v4
         with:
           python-version: 3.14
-=======
-      - uses: actions/checkout@v3
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v4
-        with:
-          python-version: 3.11
->>>>>>> 85aee07fb9b45dbdbe383254aa63757a2f23c3c4
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
@@ -35,11 +27,7 @@ jobs:
         run: |
           pytest -m logintestnew --alluredir=./reports/allure-results/results.html
       - name: Upload test results
-<<<<<<< HEAD
         uses: actions/upload-artifact@v4
-=======
-        uses: actions/upload-artifact@v3
->>>>>>> 85aee07fb9b45dbdbe383254aa63757a2f23c3c4
         with:
           name: test-results
           path: /reports/allure-results/allure.html
