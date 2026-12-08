@@ -24,7 +24,7 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
-          playwright install-deps chromium
+          playwright install chromium --with-deps
       - name: Run tests with checkout
         run: |
           python -m pytest -m checkout --alluredir=./reports/allure/results.html
