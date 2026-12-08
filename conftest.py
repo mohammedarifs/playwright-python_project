@@ -16,7 +16,7 @@ from sauseproject.utils import decode_data
 # @pytest.mark.parametrize("browser_name", ["chromium", "firefox", "webkit"])
 def setup():
         with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(headless=False)
+                browser = playwright.chromium.launch(headless=True)
                 context = browser.new_context()
                 context.tracing.start(screenshots=True, snapshots=True, sources=True)
                 page = context.new_page()
